@@ -1,0 +1,24 @@
+{
+  "project": {
+    "name": "Dynamic-flirting-site",
+    "context_file": "project_context.md",
+    "auto_read_context": true
+  },
+  "commands": {
+    "read_context": "cat project_context.md",
+    "sync": "echo 'Updating progress...' && maintenance_script_here",
+    "organize": "writing //#explaining_the_function# above every function"
+  },
+  "permissions": {
+    "read_batoul_directory": true,
+    "allow_internet_search": true,
+    "file_system_write": true
+  },
+  "Forbidden": [
+    "technical_stuffing",
+    "unstructured_functions",
+    "dont_write_the_entire_code_without_consulting_me_at_each_step",
+    "dont_design_long_complex_code",
+    "dont_decide_alone"
+  ]
+}

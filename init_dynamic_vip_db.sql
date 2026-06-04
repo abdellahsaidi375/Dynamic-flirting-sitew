@@ -1,3 +1,4 @@
+-- === <id=DB_SCHEMA> ===
 -- //#explaining_the_function#
 -- Initialize DB for session-based progress tracking
 CREATE DATABASE IF NOT EXISTS dynamic_vip_db
@@ -26,3 +27,4 @@ CREATE TABLE IF NOT EXISTS vip_sessions (
 
   PRIMARY KEY (session_token)
 );
+-- === </id=DB_SCHEMA> ===

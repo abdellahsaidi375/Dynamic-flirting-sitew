@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=FLAWLA_HANDLER> === */
 require_once __DIR__ . '/../session_init.php';
 require_once __DIR__ . '/_http.php';
 
@@ -11,10 +12,9 @@ require_method('POST', [
     'message' => 'POST required.',
 ]);
 
-$raw = (string)($_POST['rating_value'] ?? '');
-$raw = trim($raw);
+$ratingValue = trim((string)($_POST['rating_value'] ?? ''));
 
-if ($raw === '' || !is_numeric($raw)) {
+if ($ratingValue === '' || !is_numeric($ratingValue)) {
     respond([
         'status' => 'error',
         'code' => 'invalid_rating',
@@ -22,18 +22,15 @@ if ($raw === '' || !is_numeric($raw)) {
     ], 400);
 }
 
-$ratingValue = $raw;
-
-$text = 'ياك خبرتك ديك المرة كون يقولولي نقيمك على عشرة نقول مش ممكن ونعطيك 37 كتقييم موضوعي، ستغليتي روحك فالمراية كي دايرة؟ روحي روحي قال ' . $ratingValue;
-
 respond([
     'status' => 'success',
     'route' => 'flawla',
     'rating_value' => $ratingValue,
-    'text' => $text,
+    'text' => "ياك خبرتك ديك المرة كون يقولولي نقيمك على عشرة نقول مش ممكن ونعطيك 37 كتقييم موضوعي، ستغليتي روحك فالمراية كي دايرة؟ روحي روحي قال {$ratingValue}",
     'audio' => [
         'intro' => 'flawla_intro',
         'song' => 'flawla_song',
         'sequence' => ['intro', 'song'],
     ],
 ]);
+/* === </id=FLAWLA_HANDLER> === */

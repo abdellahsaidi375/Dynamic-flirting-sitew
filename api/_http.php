@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=HTTP_HELPERS> === */
 // //#explaining_the_function#
 // Emit JSON response and exit
 function respond(array $payload, int $httpCode = 200): void
@@ -25,3 +26,4 @@ function require_method(string $method, array $errorPayload, int $httpCode = 405
         respond($errorPayload, $httpCode);
     }
 }
+/* === </id=HTTP_HELPERS> === */

@@ -7,18 +7,25 @@
   "commands": {
     "read_context": "cat project_context.md",
     "sync": "echo 'Updating progress...' && maintenance_script_here",
-    "organize": "writing //#explaining_the_function# above every function"
+    "organize": "writing //#explaining_the_function# above every function",
+    "archive_chat": "echo 'Generating smart compound log...' && php core/archive_helper.php"
   },
   "permissions": {
     "read_batoul_directory": true,
     "allow_internet_search": true,
     "file_system_write": true
   },
+  "Mandatory_Skills": [
+    "automated_chat_ledger_cli_chat",
+    "container_id_tagging_enclosure"
+  ],
   "Forbidden": [
     "technical_stuffing",
     "unstructured_functions",
     "dont_write_the_entire_code_without_consulting_me_at_each_step",
     "dont_design_long_complex_code",
-    "dont_decide_alone"
+    "dont_decide_alone",
+    "isolated_or_truncated_code_without_diff_tags",
+    "standard_md_extensions_for_logs"
   ]
 }

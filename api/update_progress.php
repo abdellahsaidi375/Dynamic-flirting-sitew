@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=UPDATE_PROGRESS> === */
 require_once __DIR__ . '/../session_init.php';
 require_once __DIR__ . '/_http.php';
 
@@ -63,18 +64,8 @@ $sql = "UPDATE vip_sessions SET {$flagColumn} = 1 WHERE session_token = :t";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([':t' => $sessionToken]);
 
-// Recompute completion and unlock VIP when all four are visited.
-$stmt = $pdo->prepare(
-    'SELECT has_visited_batoul,
-            has_visited_flawla,
-            has_visited_maizina,
-            has_visited_sunshine,
-            vip_status
-     FROM vip_sessions
-     WHERE session_token = :t'
-);
-$stmt->execute([':t' => $sessionToken]);
-$row = $stmt->fetch();
+// Mutate in-memory row to reflect update (eliminates second SELECT)
+$row[$flagColumn] = 1;
 
 $allVisited = (
     (int)$row['has_visited_batoul'] === 1
@@ -103,3 +94,4 @@ respond([
     'vip_status' => (string)$row['vip_status'],
     'vip_unlocked' => ((string)$row['vip_status'] !== 'locked'),
 ]);
+/* === </id=UPDATE_PROGRESS> === */

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=MAIZINA_HANDLER> === */
 require_once __DIR__ . '/../session_init.php';
 require_once __DIR__ . '/_http.php';
 
@@ -84,10 +85,7 @@ if ($userAnswer === 'yes') {
     ]);
 }
 
-if (!isset($_SESSION['maizina_no_clicks'])) {
-    $_SESSION['maizina_no_clicks'] = 0;
-}
-$_SESSION['maizina_no_clicks'] = (int)$_SESSION['maizina_no_clicks'] + 1;
+$_SESSION['maizina_no_clicks'] = (int)($_SESSION['maizina_no_clicks'] ?? 0) + 1;
 $clicks = (int)$_SESSION['maizina_no_clicks'];
 
 if ($clicks === 1) {
@@ -182,3 +180,4 @@ respond([
         ],
     ],
 ]);
+/* === </id=MAIZINA_HANDLER> === */

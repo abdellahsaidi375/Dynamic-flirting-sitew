@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=UPLOAD_VIP_AUDIO> === */
 require_once __DIR__ . '/../session_init.php';
 require_once __DIR__ . '/_http.php';
 
@@ -138,3 +139,4 @@ respond([
     ],
     'next' => 'await_admin_approval',
 ]);
+/* === </id=UPLOAD_VIP_AUDIO> === */

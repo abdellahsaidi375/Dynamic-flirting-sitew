@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=ADMIN_DASHBOARD> === */
 require_once __DIR__ . '/../session_init.php';
 
 // //#explaining_the_function#
@@ -126,3 +127,4 @@ $rows = $stmt->fetchAll();
     </div>
   </body>
 </html>
+/* === </id=ADMIN_DASHBOARD> === */

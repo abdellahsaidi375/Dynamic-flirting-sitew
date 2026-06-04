@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=SUNSHINE_HANDLER> === */
 require_once __DIR__ . '/../session_init.php';
 require_once __DIR__ . '/_http.php';
 
@@ -66,3 +67,4 @@ respond([
         ],
     ],
 ]);
+/* === </id=SUNSHINE_HANDLER> === */

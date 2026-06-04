@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=BATOUL_HANDLER> === */
 require_once __DIR__ . '/../session_init.php';
 require_once __DIR__ . '/_http.php';
 
@@ -15,6 +16,13 @@ function normalize_answer(string $answer): string
 {
     $answer = trim(preg_replace('/\s+/u', ' ', $answer));
     return mb_strtolower($answer, 'UTF-8');
+}
+
+function validate_yes_no(string $answer): ?string
+{
+    if (in_array($answer, ['نعم', 'yes'], true)) return 'yes';
+    if (in_array($answer, ['لا', 'no'], true)) return 'no';
+    return null;
 }
 
 $sessionToken = session_id();
@@ -53,10 +61,8 @@ if ($stage === 'q1_name_check') {
 }
 
 if ($stage === 'q2_first_meet') {
-    $isYes = in_array($answer, ['نعم', 'yes'], true);
-    $isNo = in_array($answer, ['لا', 'no'], true);
-
-    if (!$isYes && !$isNo) {
+    $result = validate_yes_no($answer);
+    if ($result === null) {
         respond([
             'status' => 'error',
             'code' => 'invalid_answer',
@@ -64,21 +70,15 @@ if ($stage === 'q2_first_meet') {
         ], 400);
     }
 
-    if ($isYes) {
-        respond([
-            'status' => 'success',
-            'stage' => 'q2_first_meet',
-            'question' => 'هل تذكرين اول يوم التقينا؟',
-            'response' => 'مازلت اضحك على ذلك اليوم',
-        ]);
-    }
+    $response = ($result === 'yes')
+        ? ['response' => 'مازلت اضحك على ذلك اليوم']
+        : ['meme' => 'angry_cat', 'text' => 'نجري وراك'];
 
     respond([
         'status' => 'success',
         'stage' => 'q2_first_meet',
         'question' => 'هل تذكرين اول يوم التقينا؟',
-        'meme' => 'angry_cat',
-        'text' => 'نجري وراك',
+        ...$response
     ]);
 }
 
@@ -202,3 +202,4 @@ respond([
     'message' => 'Unknown stage.',
     'allowed' => ['q1_name_check', 'q2_first_meet', 'q3_time_passed', 'q4_tlemcen'],
 ], 400);
+/* === </id=BATOUL_HANDLER> === */

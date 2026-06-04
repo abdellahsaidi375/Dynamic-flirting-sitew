@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=CHECK_NAME> === */
 require_once __DIR__ . '/../session_init.php';
 require_once __DIR__ . '/_http.php';
 
@@ -72,3 +73,4 @@ respond([
     'status' => 'success',
     'route' => $routeMap[$name],
 ]);
+/* === </id=CHECK_NAME> === */

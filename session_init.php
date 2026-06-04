@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=SESSION_INIT> === */
 $config = require __DIR__ . '/config.php';
 
 // //#explaining_the_function#
@@ -60,3 +61,4 @@ function ensure_vip_session(PDO $pdo, string $sessionToken): void
 start_app_session($config);
 $pdo = db($config);
 ensure_vip_session($pdo, session_id());
+/* === </id=SESSION_INIT> === */

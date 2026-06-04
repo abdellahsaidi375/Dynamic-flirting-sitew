@@ -1,28 +1,16 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=CHANGE_STATUS> === */
 require_once __DIR__ . '/../session_init.php';
+require_once __DIR__ . '/../api/_http.php';
 
-header('Content-Type: application/json; charset=utf-8');
-
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
-    http_response_code(405);
-    echo json_encode([
-        'status' => 'error',
-        'code' => 'method_not_allowed',
-        'message' => 'POST required.',
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-// //#explaining_the_function#
-// Quick JSON response helper
-function respond(array $payload, int $httpCode = 200): void
-{
-    http_response_code($httpCode);
-    echo json_encode($payload, JSON_UNESCAPED_UNICODE);
-    exit;
-}
+json_header();
+require_method('POST', [
+    'status' => 'error',
+    'code' => 'method_not_allowed',
+    'message' => 'POST required.',
+]);
 
 $token = trim((string)($_POST['target_session_token'] ?? ''));
 $newStatus = trim((string)($_POST['new_status'] ?? ''));
@@ -56,3 +44,4 @@ respond([
     'updated_token' => $token,
     'new_status' => $newStatus,
 ]);
+/* === </id=CHANGE_STATUS> === */

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/* === <id=BATOUL_TRAP> === */
 require_once __DIR__ . '/../session_init.php';
 require_once __DIR__ . '/_http.php';
 
@@ -22,6 +23,12 @@ function get_trap_state(PDO $pdo, string $sessionToken): ?array
 }
 
 $sessionToken = session_id();
+
+// Single trap state fetch at entry point
+$stmt = $pdo->prepare('SELECT is_trapped FROM vip_sessions WHERE session_token = :t');
+$stmt->execute([':t' => $sessionToken]);
+$trapState = $stmt->fetch();
+
 $actionType = trim((string)($_POST['action_type'] ?? ''));
 
 if ($actionType === '') {
@@ -44,8 +51,7 @@ if ($actionType === 'request_recovery') {
         ]);
     }
 
-    $state = get_trap_state($pdo, $sessionToken);
-    if (!$state || (int)$state['is_trapped'] !== 1) {
+    if (!$trapState || (int)$trapState['is_trapped'] !== 1) {
         respond([
             'status' => 'error',
             'code' => 'not_trapped',
@@ -62,8 +68,7 @@ if ($actionType === 'request_recovery') {
 }
 
 if ($actionType === 'trigger_stickman') {
-    $state = get_trap_state($pdo, $sessionToken);
-    if (!$state || (int)$state['is_trapped'] !== 1) {
+    if (!$trapState || (int)$trapState['is_trapped'] !== 1) {
         respond([
             'status' => 'error',
             'code' => 'not_trapped',
@@ -119,3 +124,4 @@ respond([
     'message' => 'Unknown action_type.',
     'allowed' => ['request_recovery', 'trigger_stickman', 'random_no_click'],
 ], 400);
+/* === </id=BATOUL_TRAP> === */
